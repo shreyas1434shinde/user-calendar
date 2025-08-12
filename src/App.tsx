@@ -1,35 +1,24 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React, { useState, useEffect } from 'react';
+import CalendarComponent from './components/Calendar';
+import DataPopup from './components/DataPopup';
+import { useSelector } from 'react-redux';
+import type { RootState } from './redux/store';
 
-function App() {
-  const [count, setCount] = useState(0)
+const App: React.FC = () => {
+  const [open, setOpen] = useState(false);
+  const selectedDate = useSelector((state: RootState) => state.events.selectedDate);
+
+  useEffect(() => {
+    if (selectedDate) setOpen(true);
+  }, [selectedDate]);
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <div style={{ padding: 20 }}>
+      <h1>React Big Calendar with Bar Graph</h1>
+      <CalendarComponent />
+      <DataPopup open={open} onClose={() => setOpen(false)} />
+    </div>
+  );
+};
 
-export default App
+export default App;
