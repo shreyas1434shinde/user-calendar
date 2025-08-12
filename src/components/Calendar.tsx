@@ -16,6 +16,16 @@ const localizer = dateFnsLocalizer({
     locales
 });
 
+// Add custom styles for pointer cursor on calendar slots
+const styles = `
+  .rbc-day-slot .rbc-slot-selectable:hover {
+    cursor: pointer;
+  }
+  .rbc-time-slot:hover {
+    cursor: pointer;
+  }
+`;
+
 const CalendarComponent: React.FC = () => {
     const dispatch = useDispatch();
     const eventsData = useSelector((state: RootState) => state.events.data);
@@ -35,15 +45,18 @@ const CalendarComponent: React.FC = () => {
     };
 
     return (
-        <Calendar
-            localizer={localizer}
-            events={events}
-            selectable
-            onSelectSlot={handleSelectSlot}
-            startAccessor="start"
-            endAccessor="end"
-            style={{ height: 500 }}
-        />
+        <>
+            <style>{styles}</style>
+            <Calendar
+                localizer={localizer}
+                events={events}
+                selectable
+                onSelectSlot={handleSelectSlot}
+                startAccessor="start"
+                endAccessor="end"
+                style={{ height: 500 }}
+            />
+        </>
     );
 };
 
